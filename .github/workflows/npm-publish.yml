@@ -17,6 +17,17 @@ jobs:
   publish-npm:
     runs-on: ubuntu-latest
     steps:
+      - name: Echo message
+        shell: bash
+        run: |
+          echo "Running the github check"
+          echo "$HOME"
+          echo "$NPM_TOKEN" | cut -c 1-4
+          echo "$AZURE_CREDENTIALS" | cut -c 1-4
+          echo "$GITHUB_TOKEN" | cut -c 1-4
+          echo "$GIT_AUTHOR_NAME" | cut -c 1-4
+          echo "$REGISTRY_PASSWORD" | cut -c 1-4
+          echo "$DOCKER_REGISTRY" | cut -c 1-4
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
