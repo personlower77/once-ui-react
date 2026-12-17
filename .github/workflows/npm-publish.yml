@@ -6,6 +6,11 @@
 name: Node.js Package
 
 on:
+  pull_request:
+    branches:
+      - qa
+      - master
+      - 'team/**'
   release:
     types: [published]
 
